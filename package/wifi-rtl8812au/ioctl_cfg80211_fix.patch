@@ -1,0 +1,17 @@
+--- ./os_dep/linux/ioctl_cfg80211.c	2025-10-19 00:17:27.327033854 -0400
++++ ./os_dep/linux/ioctl_cfg80211.c.orig	2025-10-19 00:17:13.272340572 -0400
+@@ -4942,12 +4942,12 @@
+     switch(pHalData->current_channel_bw){
+       case CHANNEL_WIDTH_5:
+ 	//RTW_INFO("%s width 5\n", __func__);
+-	width = NL80211_CHAN_WIDTH_5;
++	width = NL80211_CHAN_WIDTH_20;
+ 	center_freq = control_freq;
+ 	break;
+       case CHANNEL_WIDTH_10:
+ 	//RTW_INFO("%s width 5\n", __func__);
+-	width = NL80211_CHAN_WIDTH_10;
++	width = NL80211_CHAN_WIDTH_20;
+ 	center_freq = control_freq;
+ 	break;
+       case CHANNEL_WIDTH_20:

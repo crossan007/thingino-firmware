@@ -1,0 +1,19 @@
+--- ./os_dep/linux/wifi_regd.c	2025-10-19 00:23:38.075931742 -0400
++++ ./os_dep/linux/wifi_regd.c.orig	2025-10-19 00:21:35.097394117 -0400
+@@ -334,13 +334,13 @@
+ 				if (ch)
+ 					ch->flags &= ~(IEEE80211_CHAN_DISABLED|IEEE80211_CHAN_NO_HT40PLUS|
+ 						IEEE80211_CHAN_NO_HT40MINUS|IEEE80211_CHAN_NO_80MHZ|
++						IEEE80211_CHAN_NO_160MHZ|
+-						IEEE80211_CHAN_NO_160MHZ);
+ #if (LINUX_VERSION_CODE < KERNEL_VERSION(3, 14, 0))
+ 						IEEE80211_CHAN_NO_IBSS|IEEE80211_CHAN_PASSIVE_SCAN);
+ #else
++						IEEE80211_CHAN_NO_IR);
+-						IEEE80211_CHAN_NO_IR;
+ #endif
++							//ch->flags = IEEE80211_CHAN_DISABLED;
+-						//ch->flags = IEEE80211_CHAN_DISABLED;
+ 			}
+ 		}
+ 	}
